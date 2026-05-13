@@ -23,7 +23,10 @@ def parse_files_list(stdout: str):
             continue
         if not in_files or not line.strip():
             continue
-        parts = line.split("  ")
+        row = line.strip()
+        if row.startswith("- "):
+            row = row[2:].strip()
+        parts = row.split()
         fp = parts[0].strip()
         if "/" in fp or fp.endswith((".md", ".py", ".js", ".ts", ".sh", ".json", ".yaml", ".yml", ".toml", ".txt", ".cfg", ".ini")):
             files.append(fp)
@@ -34,6 +37,7 @@ def main():
     ap = argparse.ArgumentParser(description="Scan ClawHub skill by slug without installing")
     ap.add_argument("slug")
     ap.add_argument("--version", default=None, help="Specific version")
+    ap.add_argument("--package", action="store_true", help="Inspect an OpenClaw package instead of a skill")
     ap.add_argument("--category", type=int, choices=[1, 2, 3, 4], default=2)
     ap.add_argument("--policy", default=None)
     ap.add_argument("--profile", default=None)
@@ -43,6 +47,8 @@ def main():
     tmp = Path(tempfile.mkdtemp(prefix="skill-check-"))
     try:
         inspect_cmd = ["clawhub", "inspect", args.slug, "--files"]
+        if args.package:
+            inspect_cmd = ["clawhub", "package", "inspect", args.slug, "--files"]
         if args.version:
             inspect_cmd += ["--version", args.version]
 
@@ -60,6 +66,8 @@ def main():
 
         for fp in files:
             out_cmd = ["clawhub", "inspect", args.slug, "--file", fp]
+            if args.package:
+                out_cmd = ["clawhub", "package", "inspect", args.slug, "--file", fp]
             if args.version:
                 out_cmd += ["--version", args.version]
             out = run(out_cmd)

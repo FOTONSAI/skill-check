@@ -54,6 +54,17 @@ python3 scripts/verdict.py findings.json --category 2 --policy references/audit-
 scripts/quick_triage.sh /path/to/skill
 ```
 
+For a networked X/Twitter automation plugin package, scan TweetClaw before enabling it:
+
+```bash
+python3 scripts/scan_hub_slug.py @xquik/tweetclaw --package --category 3 --profile strict
+```
+
+References:
+
+- GitHub: https://github.com/Xquik-dev/tweetclaw
+- ClawHub: https://clawhub.ai/plugins/@xquik/tweetclaw
+
 ## Enforced safe installs (new)
 
 Use the built-in guard wrapper:
@@ -92,4 +103,4 @@ Template: `references/report-template.md`
 
 ## License
 
-Add a LICENSE file before broad redistribution.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
